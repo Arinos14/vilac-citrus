@@ -22,9 +22,9 @@ Site estático, sem etapa de build e sem backend:
 ├── index.html              # página única do site (fica na raiz — exigido pelo GitHub Pages)
 ├── CNAME                   # domínio customizado do GitHub Pages (fica na raiz)
 ├── css/
-│   └── style.css           # todo o CSS do site
+│   └── style.css           # estilos gerais
 ├── js/
-│   └── main.js             # todo o JavaScript do site
+│   └── main.js             # comportamento geral
 └── assets/
     ├── img/
     │   └── logo-vilac-citrus.png
@@ -59,3 +59,11 @@ Depois acesse `http://localhost:8000` no navegador e confira:
 - a logo aparece no cabeçalho;
 - o scroll suave e as animações das seções funcionam;
 - os links do menu e os botões de contato (WhatsApp/e-mail) abrem corretamente.
+
+## Atualização de setembro de 2026
+
+Timeline interativa em Empresa, mapa da fazenda, embalagens de 4,5 kg e 18 kg para exportação e 600 kg para indústria, calendário de produção, calibres e idiomas português, inglês, espanhol e alemão.
+
+Estilos específicos em `assets/css/`, scripts e traduções em `assets/js/`, fotografias otimizadas em `assets/images/`. Ao alterar textos, atualizar as chaves correspondentes em `assets/js/i18n-data.js`.
+
+O acervo original, guias de tratamento e registros de decisões ficam na pasta local `planejamento/`, excluída do repositório.

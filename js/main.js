@@ -608,7 +608,7 @@
           if (playAttempt && typeof playAttempt.catch === "function") {
             playAttempt.catch(() => {
               videoStage?.classList.add("is-fallback");
-              loader.textContent = "Prévia visual";
+              loader.textContent = window.VilacI18n ? window.VilacI18n.t("Prévia visual") : "Prévia visual";
             });
           }
         }
@@ -623,7 +623,7 @@
       video.addEventListener("error", () => {
         videoFailed = true;
         videoStage?.classList.add("is-fallback");
-        loader.textContent = "Prévia visual";
+        loader.textContent = window.VilacI18n ? window.VilacI18n.t("Prévia visual") : "Prévia visual";
         hideLoader();
         initCountUps();
         initMotion();
@@ -645,7 +645,7 @@
         if (!hasMetadata && !videoFailed) {
           videoFailed = true;
           videoStage?.classList.add("is-fallback");
-          loader.textContent = "Prévia visual";
+          loader.textContent = window.VilacI18n ? window.VilacI18n.t("Prévia visual") : "Prévia visual";
           hideLoader();
           initCountUps();
           initMotion();
