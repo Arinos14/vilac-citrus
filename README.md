@@ -13,4 +13,4 @@ Site estático em português, inglês, espanhol e alemão. O que entra no ramo `
 - `fonte/`: letra Bricolage Grotesque (licença OFL)
 - `whatsapp/`: atalho que abre o WhatsApp comercial
 
-A etiqueta `site-antigo` guarda a versão anterior.
+A versão anterior do site está no commit `08c0f53`.
