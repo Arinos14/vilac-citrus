@@ -1,188 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vilac Citrus: produção e comercialização de Limão Tahiti com qualidade, regularidade e compromisso comercial." />
-  <title>Vilac Citrus | Limão Tahiti</title>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="assets/css/empresa.css" />
-  <link rel="stylesheet" href="assets/css/produtos.css" />
-  <link rel="stylesheet" href="assets/css/internacional.css" />
-  <script defer src="assets/js/empresa.js"></script>
-  <script defer src="assets/js/i18n-data.js"></script>
-  <script defer src="assets/js/i18n.js"></script>
+<meta charset="utf-8">
+<title>Vilac Citrus | Limão tahiti da nossa fazenda</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Limão tahiti plantado, colhido e embalado na mesma fazenda, em Afonso Bezerra, Rio Grande do Norte. Certificado GLOBALG.A.P. e GRASP.">
+<link rel="canonical" href="https://www.vilaccitrus.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.vilaccitrus.com.br/">
+<link rel="alternate" hreflang="en" href="https://www.vilaccitrus.com.br/?lang=en">
+<link rel="alternate" hreflang="es" href="https://www.vilaccitrus.com.br/?lang=es">
+<link rel="alternate" hreflang="de" href="https://www.vilaccitrus.com.br/?lang=de">
+<link rel="alternate" hreflang="x-default" href="https://www.vilaccitrus.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vilac Citrus">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://www.vilaccitrus.com.br/">
+<meta property="og:title" content="Vilac Citrus | Limão tahiti da nossa fazenda">
+<meta property="og:description" content="Limão tahiti plantado, colhido e embalado na mesma fazenda, em Afonso Bezerra, Rio Grande do Norte.">
+<meta property="og:image" content="https://www.vilaccitrus.com.br/img/cartao.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Limões tahiti caindo sobre as palavras Aqui chove limão">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd21a">
+<link rel="icon" href="kit/img/logo.png">
+<link rel="preload" href="fonte/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fazenda/fazenda.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="chuva/chuva.css">
+<script type="importmap">{"imports":{"three":"./kit/three.module.min.js","three/addons/":"./kit/addons/"}}</script>
 </head>
 <body>
-  <header class="page-header" id="pageHeader">
-    <div class="header-inner">
-      <a class="brand" href="#hero" aria-label="Vilac Citrus">
-        <img class="brand-mark" src="assets/img/logo-vilac-citrus.png" alt="Vilac Citrus" width="1097" height="798" />
-        <span class="brand-name"><strong>Vilac Citrus</strong><span>Grupo Vilac Foods</span></span>
-      </a>
+<a class="salta" href="#inicio" data-t="salta">Ir para o conteúdo</a>
+<header id="topo">
+  <a class="marca" href="#inicio" aria-label="Vilac Citrus"><img src="kit/img/logo.png" width="84" height="60" alt="Vilac Citrus"></a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#empresa" data-t="mEmpresa">Empresa</a><a href="#produto" data-t="mProduto">Produto</a><a href="#processo" data-t="mProcesso">Do pé à caixa</a><a href="#qualidade" data-t="mQualidade">Qualidade</a><a href="#exportacao" data-t="mExport">Exportação</a>
+  </nav>
+  <div class="acoes"><select id="lingua" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option></select><a class="botao" href="#cotacao" data-t="mCotacao">Pedir cotação</a><button id="abre" type="button" aria-expanded="false" aria-controls="menu" data-t="menu">Menu</button></div>
+</header>
+<canvas id="limao" aria-hidden="true"></canvas>
 
-      <label class="language-picker"><span aria-hidden="true">◎</span><select id="site-language" aria-label="Idioma"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option></select></label>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
-      <nav class="nav" id="mainNav" aria-label="Navegação principal">
-        <a href="#empresa">Empresa</a>
-        <a href="#produtos">Produtos</a>
-        <a href="#representacoes">Representações</a>
-        <a href="#contato">Contato</a>
-      </nav>
+<main>
+  <section id="inicio" data-fundo="ouro" tabindex="-1">
+    <div class="trilha"><div class="telao">
+      <canvas id="chuva" aria-hidden="true"></canvas>
+      <div class="abre">
+        <h1 data-t="h1">Aqui chove <em>limão.</em></h1>
+        <div class="placa">
+          <p class="chamada" data-t="h1p">Tahiti plantado, colhido e embalado na mesma fazenda, no Rio Grande do Norte.</p>
+          <p class="par"><a class="botao escuro" href="#cotacao" data-t="mCotacao">Pedir cotação</a><a class="fio" href="#processo" data-t="verProc">Ver do pé à caixa</a></p>
+        </div>
+      </div>
+      <div class="fim"><h2 data-t="hD">Do pé à caixa, <em>tudo na fazenda.</em></h2><a class="botao escuro" href="#cotacao" data-t="mCotacao">Pedir cotação</a></div>
+      <p class="dica" aria-hidden="true"><span data-t="hMexa">Mexa nos limões</span></p>
+    </div></div>
+    <ul class="fatos">
+      <li data-t="f1">Certificado GLOBALG.A.P. e GRASP</li><li data-t="f2">Contato direto com o produtor</li><li data-t="f3">Packing dentro da fazenda</li><li data-t="f4">50 hectares, em ampliação para 150</li>
+    </ul>
+  </section>
+
+  <section id="empresa" data-fundo="claro">
+    <div class="miolo duas">
+      <div>
+        <h2 data-t="eT">Quem planta <em>é quem vende.</em></h2>
+        <p data-t="eP1">A Vilac Citrus nasceu em 2020 e faz parte do Grupo Vilac Foods, com mais de 25 anos em alimentos.</p>
+        <p data-t="eP2">Pomar e packing ficam na mesma fazenda. Você compra direto de quem produz.</p>
+        <p><a class="fio" href="https://www.google.com/maps/search/?api=1&query=-5.4290881%2C-36.7326996" target="_blank" rel="noopener" data-t="mapa">Ver a fazenda no mapa</a></p>
+      </div>
+      <div class="pouso" data-modo="inteiro" data-claro="1" data-chao="#dfe8cf"></div>
     </div>
-  </header>
+    <figure class="larga"><div class="pouso foto" data-modo="some" data-claro="1" data-chao="#dfe8cf"></div><img src="img/packing.jpg" width="2000" height="655" loading="lazy" alt="Fachada do packing da Vilac Citrus" data-alt="aPack"></figure>
+    <div class="miolo">
+      <h3 class="meio" data-t="cT">Com o que você pode contar</h3>
+      <dl class="cobra">
+        <div><dt data-t="c1">Rastreabilidade</dt><dd data-t="c1p">Pelo lote, chegamos à parte do pomar de onde o limão saiu. As informações saem com agilidade.</dd></div>
+        <div><dt data-t="c2">Entregas</dt><dd data-t="c2p">Combine data e quantidade direto com a nossa equipe.</dd></div>
+        <div><dt data-t="c3">Padrão</dt><dd data-t="c3p">Frutos selecionados e separados por tamanho.</dd></div>
+        <div><dt data-t="c4">Resposta</dt><dd data-t="c4p">Atendimento direto pelo WhatsApp, de segunda a sexta.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-  <section class="scroll-stage" id="hero" aria-label="Hero de venda de Limão Tahiti">
-    <div class="hero-cinematic">
-      <div class="video-stage" data-parallax="video">
-        <div class="video-shell">
-          <video
-            id="heroVideo"
-            src="assets/video/video2.mp4"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-            disablepictureinpicture
-            disableremoteplayback
-            aria-label="Vídeo de Limão Tahiti e caixote de madeira"
-          ></video>
-          <div class="video-loader" id="videoLoader">Carregando safra</div>
-        </div>
-      </div>
+  <section id="ampliacao" data-fundo="escuro">
+    <div class="miolo">
+      <h2 data-t="aT">Estamos ampliando <em>a fazenda para</em></h2>
+      <p class="cento"><span class="sr" data-t="aN">Em ampliação para 150 hectares</span><span aria-hidden="true">15<i class="pouso" data-modo="inteiro" data-claro="0" data-chao="#1f6a2c"></i></span><b aria-hidden="true" data-t="aH">hectares</b></p>
+      <p class="chamada" data-t="aP">Hoje são 50 hectares, em ampliação para 150.</p>
+    </div>
+    <figure class="faixa"><img src="img/fazenda.jpg" width="1800" height="844" loading="lazy" alt="Fazenda e packing da Vilac Citrus vistos de cima" data-alt="aFaz"></figure>
+  </section>
 
-      <div class="hero">
-        <div class="video-label">
-          <span class="ping" aria-hidden="true"></span>
-          Produção própria · Limão Tahiti
-        </div>
-
-        <div class="hero-content">
-          <div class="copy" data-parallax="copy">
-            <div class="eyebrow"><span class="ping" aria-hidden="true"></span>Grupo Vilac Foods · desde 2020</div>
-            <h1>Do campo ao cliente, <span class="transparent-word">qualidade</span> que nasce de uma história de confiança</h1>
-            <p class="lead">Produção própria, qualidade padronizada e fornecimento regular para mercados, distribuidores, restaurantes e compradores profissionais.</p>
-            <div class="actions" aria-label="Ações comerciais">
-              <a class="button button-primary" href="#contato">Solicitar cotação <span aria-hidden="true">→</span></a>
-              <a class="button button-secondary" href="#empresa">Conhecer a Vilac Citrus <span aria-hidden="true">＋</span></a>
-            </div>
-            <p class="support">Uma operação criada para unir tradição no ramo alimentício, boas práticas agrícolas, sustentabilidade e confiança no fornecimento.</p>
-          </div>
-
-        </div>
-
-        <footer class="hero-footer">
-          <div class="batch">produção · seleção · fornecimento</div>
-        </footer>
-      </div>
-
-      <div class="hero-sub" aria-label="Continuação visual da Hero">
-        <div class="hero-sub-inner" aria-hidden="true"></div>
+  <section id="produto" data-fundo="sol">
+    <div class="pouso entra" data-modo="some" data-claro="1" data-chao="#ffe08a"></div>
+    <div class="trilha"><div class="preso">
+      <div class="miolo"><h2 data-t="pT">Limão tahiti <em>em seis tamanhos.</em></h2><p data-t="pP">Escolha o calibre. Diâmetros em milímetros.</p></div>
+      <div class="pouso" data-modo="calibres" data-claro="1" data-chao="#ffe08a"></div>
+      <ol id="calibres"><li>63 a 66</li><li>58 a 62</li><li>54 a 57</li><li>50 a 53</li><li>46 a 49</li><li>42 a 45</li></ol>
+    </div></div>
+    <div class="pouso vai" data-modo="some" data-claro="1" data-chao="#ffe08a"></div>
+    <figure class="faixa"><img src="img/colhidos.jpg" width="1800" height="844" loading="lazy" alt="Limões tahiti colhidos, na caixa" data-alt="aCol"></figure>
+    <div class="miolo emb">
+      <h3 class="meio" data-t="bT">Embalagens</h3>
+      <div class="linhas">
+        <div><h4 data-t="b1">Mercado interno</h4><p><b data-t="b1a">Caixa de 25 kg</b><b data-t="b1b">Saco de 20 kg</b></p><span data-t="b1p">Para mercados, distribuidores e cozinhas profissionais.</span></div>
+        <div><h4 data-t="b2">Exportação</h4><p><b data-t="b2a">Caixa de 4,5 kg</b><b data-t="b2b">Caixa de 18 kg</b></p><span data-t="b2p">Em preparação para os primeiros embarques.</span></div>
+        <div><h4 data-t="b3">Indústria</h4><p><b data-t="b3a">Embalagem de 600 kg</b></p><span data-t="b3p">Para processamento, sob consulta.</span></div>
       </div>
     </div>
   </section>
 
-  <main class="content">
-    <section class="section company-history" id="empresa" aria-labelledby="company-title">
-      <div class="section-inner company-inner">
-        <div class="company-intro">
-          <div>
-            <span class="section-kicker"><span class="ping" aria-hidden="true"></span>Empresa · Nossa trajetória</span>
-            <h2 class="section-title" id="company-title">Uma história que cresce<br />com a nossa terra.</h2>
-          </div>
-          <p>A Vilac Citrus nasceu em 2020 e faz parte do Grupo Vilac Foods, com mais de 25 anos de experiência no setor alimentício. Conheça os capítulos da evolução da nossa fazenda.</p>
-        </div>
-<p class="history-instruction" id="history-instruction">Cada imagem guarda um capítulo. Clique e conheça a história.</p><div class="history-experience"><div id="history-overview"><div class="history-overview-bar"><span>2020 — 2026 <span class="history-muted"> / Nossa trajetória</span></span><div><button type="button" class="history-control" data-track="-1" aria-label="Ver marcos anteriores">←</button><button type="button" class="history-control" data-track="1" aria-label="Ver próximos marcos">→</button></div></div><div class="history-track" aria-label="Linha do tempo da Vilac Citrus"><div class="history-rail"><button type="button" class="history-milestone" id="history-point-0" data-chapter="0" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/um-novo-comeco-tratada-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">2020</span><strong>Um novo começo.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-1" data-chapter="1" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/IMG_4030-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">2021</span><strong>A base para crescer.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-2" data-chapter="2" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/IMG_6629-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">JAN · 2022</span><strong>Raízes de uma história.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-3" data-chapter="3" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/a-terra-ganha-vida-tratada-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">AGO · 2022</span><strong>A terra ganha vida.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-4" data-chapter="4" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/IMG_7614-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">AGO · 2022</span><strong>O tempo transforma.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-5" data-chapter="5" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/IMG_0454-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">2023 — 2024</span><strong>A história dá frutos.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-6" data-chapter="6" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/IMG_1580-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">MAI — JUN · 2025</span><strong>Um projeto ganha forma.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-7" data-chapter="7" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/IMG_1753-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">JUL · 2025</span><strong>Novos contornos.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-8" data-chapter="8" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/DSC03829-Editar-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">SET · 2026</span><strong>Uma nova etapa.</strong></span><span class="history-node" aria-hidden="true"></span></button><button type="button" class="history-milestone" id="history-point-9" data-chapter="9" aria-controls="history-detail" aria-expanded="false"><span class="history-card"><img src="assets/images/historia/vista-pomar-atualizada-thumb.webp" alt="" width="400" height="300" loading="lazy"><span class="history-date">SET · 2026</span><strong>Um olhar para o presente.</strong></span><span class="history-node" aria-hidden="true"></span></button></div></div><p class="history-track-note">Explore os marcos pelas setas ou deslize a linha do tempo.</p></div><div id="history-detail" hidden><div class="history-detail-bar"><button type="button" class="history-back">← Voltar à linha do tempo</button><span class="history-counter" aria-live="polite"></span><div class="history-paging"><button type="button" class="history-control" data-step="-1" aria-label="História anterior">← <span>Anterior</span></button><button type="button" class="history-control" data-step="1" aria-label="Próxima história"><span>Próximo</span> →</button></div></div><article class="history-panel" data-panel="0" aria-labelledby="history-heading-0" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/um-novo-comeco-tratada.jpg" alt="Área da fazenda em setembro de 2020." loading="lazy"><figcaption>Área da fazenda em setembro de 2020.</figcaption></figure></div><div class="history-chapter"><span class="history-date">2020</span><h3 id="history-heading-0" tabindex="-1">Antes do pomar, um novo começo.</h3><p>Os registros de setembro de 2020 mostram a área em uma das fases iniciais documentadas da fazenda. É o ponto de partida para acompanhar as transformações da Vilac Citrus ao longo dos anos.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="1" aria-labelledby="history-heading-1" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/IMG_4030.jpg" alt="Equipamentos instalados na fazenda — julho de 2021." loading="lazy"><figcaption>Equipamentos instalados na fazenda — julho de 2021.</figcaption></figure><figure data-photo="1" hidden><img src="assets/images/historia/IMG_3531.jpg" alt="Implantação de tubulação — abril de 2021." loading="lazy"><figcaption>Implantação de tubulação — abril de 2021.</figcaption></figure><div class="history-photo-options" aria-label="Fotos deste capítulo"><button type="button" data-photo-select="0" aria-label="Ver foto 1: Equipamentos instalados na fazenda — julho de 2021." aria-pressed="true"><img src="assets/images/historia/IMG_4030-thumb.webp" alt="" loading="lazy"></button><button type="button" data-photo-select="1" aria-label="Ver foto 2: Implantação de tubulação — abril de 2021." aria-pressed="false"><img src="assets/images/historia/IMG_3531-thumb.webp" alt="" loading="lazy"></button></div></div><div class="history-chapter"><span class="history-date">2021</span><h3 id="history-heading-1" tabindex="-1">A estrutura que sustenta o campo.</h3><p>Em 2021, a trajetória também passa pela implantação da infraestrutura da fazenda. Tubulações e equipamentos registram o trabalho de preparação que acompanha o desenvolvimento do pomar.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="2" aria-labelledby="history-heading-2" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/IMG_6629.jpg" alt="Zé Vieira, proprietário da Fazenda Vilac Citrus, plantando uma muda — 13 de janeiro de 2022." loading="lazy"><figcaption>Zé Vieira, proprietário da Fazenda Vilac Citrus, plantando uma muda — 13 de janeiro de 2022.</figcaption></figure></div><div class="history-chapter"><span class="history-date">JAN · 2022</span><h3 id="history-heading-2" tabindex="-1">Uma história plantada com as próprias mãos.</h3><p>A trajetória da Fazenda Vilac Citrus também passa pelas mãos de seu proprietário, Zé Vieira. Neste registro de janeiro de 2022, ele participa do plantio de uma muda: um momento de sua presença no campo.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="3" aria-labelledby="history-heading-3" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/a-terra-ganha-vida-tratada.jpg" alt="Pomar em formação — agosto de 2022." loading="lazy"><figcaption>Pomar em formação — agosto de 2022.</figcaption></figure></div><div class="history-chapter"><span class="history-date">AGO · 2022</span><h3 id="history-heading-3" tabindex="-1">A terra ganha vida.</h3><p>O registro de agosto de 2022 mostra o pomar em formação. As plantas desenham novas linhas na paisagem e marcam mais uma etapa da trajetória da fazenda.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="4" aria-labelledby="history-heading-4" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/IMG_7614.jpg" alt="Vista do pomar — agosto de 2022." loading="lazy"><figcaption>Vista do pomar — agosto de 2022.</figcaption></figure></div><div class="history-chapter"><span class="history-date">AGO · 2022</span><h3 id="history-heading-4" tabindex="-1">O tempo transforma a paisagem.</h3><p>O registro de agosto de 2022 apresenta uma vista do pomar. Entre as linhas e as copas das plantas, a imagem dá continuidade à história de sua formação.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="5" aria-labelledby="history-heading-5" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/IMG_0454.jpg" alt="Frutos no pé — agosto de 2024." loading="lazy"><figcaption>Frutos no pé — agosto de 2024.</figcaption></figure><figure data-photo="1" hidden><img src="assets/images/historia/IMG_8994.jpg" alt="Frutos no pé — junho de 2023." loading="lazy"><figcaption>Frutos no pé — junho de 2023.</figcaption></figure><div class="history-photo-options" aria-label="Fotos deste capítulo"><button type="button" data-photo-select="0" aria-label="Ver foto 1: Frutos no pé — agosto de 2024." aria-pressed="true"><img src="assets/images/historia/IMG_0454-thumb.webp" alt="" loading="lazy"></button><button type="button" data-photo-select="1" aria-label="Ver foto 2: Frutos no pé — junho de 2023." aria-pressed="false"><img src="assets/images/historia/IMG_8994-thumb.webp" alt="" loading="lazy"></button></div></div><div class="history-chapter"><span class="history-date">2023 — 2024</span><h3 id="history-heading-5" tabindex="-1">A história também está nos frutos.</h3><p>Os frutos no pé aproximam o olhar do produto que faz parte da nossa trajetória. Fotografados em 2023 e 2024, eles compõem este capítulo após os registros de formação e crescimento do pomar.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="6" aria-labelledby="history-heading-6" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/IMG_1580.jpg" alt="Estrutura do galpão — maio de 2025." loading="lazy"><figcaption>Estrutura do galpão — maio de 2025.</figcaption></figure><figure data-photo="1" hidden><img src="assets/images/historia/IMG_1664.jpg" alt="Montagem da cobertura — junho de 2025." loading="lazy"><figcaption>Montagem da cobertura — junho de 2025.</figcaption></figure><div class="history-photo-options" aria-label="Fotos deste capítulo"><button type="button" data-photo-select="0" aria-label="Ver foto 1: Estrutura do galpão — maio de 2025." aria-pressed="true"><img src="assets/images/historia/IMG_1580-thumb.webp" alt="" loading="lazy"></button><button type="button" data-photo-select="1" aria-label="Ver foto 2: Montagem da cobertura — junho de 2025." aria-pressed="false"><img src="assets/images/historia/IMG_1664-thumb.webp" alt="" loading="lazy"></button></div></div><div class="history-chapter"><span class="history-date">MAI — JUN · 2025</span><h3 id="history-heading-6" tabindex="-1">Do projeto à estrutura.</h3><p>Em maio e junho de 2025, colunas, vigas e a estrutura da cobertura passam a definir o Packing House. Os registros acompanham duas etapas da construção e mostram o galpão ganhando forma.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="7" aria-labelledby="history-heading-7" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/IMG_1753.jpg" alt="Cobertura e paredes em construção — julho de 2025." loading="lazy"><figcaption>Cobertura e paredes em construção — julho de 2025.</figcaption></figure><figure data-photo="1" hidden><img src="assets/images/historia/IMG_1754.jpg" alt="Vista lateral da construção — julho de 2025." loading="lazy"><figcaption>Vista lateral da construção — julho de 2025.</figcaption></figure><div class="history-photo-options" aria-label="Fotos deste capítulo"><button type="button" data-photo-select="0" aria-label="Ver foto 1: Cobertura e paredes em construção — julho de 2025." aria-pressed="true"><img src="assets/images/historia/IMG_1753-thumb.webp" alt="" loading="lazy"></button><button type="button" data-photo-select="1" aria-label="Ver foto 2: Vista lateral da construção — julho de 2025." aria-pressed="false"><img src="assets/images/historia/IMG_1754-thumb.webp" alt="" loading="lazy"></button></div></div><div class="history-chapter"><span class="history-date">JUL · 2025</span><h3 id="history-heading-7" tabindex="-1">O galpão ganha seus contornos.</h3><p>Em julho de 2025, a cobertura instalada e o avanço das paredes mudam a aparência do espaço. As imagens documentam a construção em andamento, em mais uma etapa da evolução da fazenda.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="8" aria-labelledby="history-heading-8" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/DSC03829-Editar.jpg" alt="Packing House e equipe — 16 de setembro de 2026." loading="lazy"><figcaption>Packing House e equipe — 16 de setembro de 2026.</figcaption></figure><figure data-photo="1" hidden><img src="assets/images/historia/DSC03805.jpg" alt="Equipe da Vilac Citrus — 16 de setembro de 2026." loading="lazy"><figcaption>Equipe da Vilac Citrus — 16 de setembro de 2026.</figcaption></figure><div class="history-photo-options" aria-label="Fotos deste capítulo"><button type="button" data-photo-select="0" aria-label="Ver foto 1: Packing House e equipe — 16 de setembro de 2026." aria-pressed="true"><img src="assets/images/historia/DSC03829-Editar-thumb.webp" alt="" loading="lazy"></button><button type="button" data-photo-select="1" aria-label="Ver foto 2: Equipe da Vilac Citrus — 16 de setembro de 2026." aria-pressed="false"><img src="assets/images/historia/DSC03805-thumb.webp" alt="" loading="lazy"></button></div></div><div class="history-chapter"><span class="history-date">SET · 2026</span><h3 id="history-heading-8" tabindex="-1">Uma nova etapa da nossa história.</h3><p>No ensaio de setembro de 2026, o Packing House aparece concluído. À sua frente, a equipe da Vilac Citrus integra este capítulo, que reúne a estrutura construída e as pessoas presentes no dia a dia da fazenda.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article><article class="history-panel" data-panel="9" aria-labelledby="history-heading-9" hidden><div class="history-gallery"><figure data-photo="0"><img src="assets/images/historia/vista-pomar-atualizada.jpg" alt="Vista aérea do pomar — setembro de 2026." loading="lazy"><figcaption>Vista aérea do pomar — setembro de 2026.</figcaption></figure><figure data-photo="1" hidden><img src="assets/images/historia/dji-003.jpg" alt="Vista aérea das instalações e talhões — setembro de 2026." loading="lazy"><figcaption>Vista aérea das instalações e talhões — setembro de 2026.</figcaption></figure><div class="history-photo-options" aria-label="Fotos deste capítulo"><button type="button" data-photo-select="0" aria-label="Ver foto 1: Vista aérea do pomar — setembro de 2026." aria-pressed="true"><img src="assets/images/historia/vista-pomar-atualizada-thumb.webp" alt="" loading="lazy"></button><button type="button" data-photo-select="1" aria-label="Ver foto 2: Vista aérea das instalações e talhões — setembro de 2026." aria-pressed="false"><img src="assets/images/historia/dji-003-thumb.webp" alt="" loading="lazy"></button></div></div><div class="history-chapter"><span class="history-date">SET · 2026</span><h3 id="history-heading-9" tabindex="-1">O caminho percorrido, visto de cima.</h3><p>As vistas aéreas de setembro de 2026 apresentam o pomar e as instalações da fazenda. Depois dos registros da área, do plantio e da construção, um novo olhar sobre a paisagem da Vilac Citrus.</p><span class="history-signature">Vilac Citrus · Nossa história</span></div></article></div></div>
-        <div class="company-location" aria-labelledby="origin-title">
-          <div class="origin-copy"><span class="section-kicker">Nossa origem</span><h3 id="origin-title">O lugar onde nossa história acontece.</h3><p>Conheça a origem da Vilac Citrus. Para informações de acesso à fazenda e agendamento, fale com nossa equipe.</p><a class="button button-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=-5.4290881%2C-36.7326996" target="_blank" rel="noopener">Abrir no Google Maps <span aria-hidden="true">↗</span></a></div>
-          <div class="origin-map" id="farm-map"><iframe title="Localização da Fazenda Vilac Citrus" src="https://maps.google.com/maps?q=-5.4290881,-36.7326996&amp;t=k&amp;z=15&amp;output=embed&amp;hl=pt" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-        </div>
-      </div>
-    </section>
+  <section id="processo" data-fundo="escuro"></section>
 
-    <section class="section export-products" id="produtos" aria-labelledby="export-title">
-      <div class="section-inner">
-        <div class="export-intro">
-          <span class="section-kicker"><span class="ping" aria-hidden="true"></span>Produtos · Exportação</span>
-          <h2 class="section-title" id="export-title">Limão Tahiti.<br>Um olhar para o mundo.</h2>
-          <p class="section-lead">Da nossa fazenda à sua operação internacional. Limão Tahiti em caixas de 4,5 kg e 18 kg, além da embalagem de 600 kg para limão industrial.</p>
-        </div>
-        <div class="export-packages" aria-label="Embalagens para exportação">
-          <article class="export-package">
-            <a class="export-package-image" href="assets/images/produtos/caixa-4-5kg.webp" target="_blank" rel="noopener" aria-label="Ampliar imagem da caixa de 4,5 kg (abre em nova aba)"><img src="assets/images/produtos/caixa-4-5kg.webp" alt="Caixa Vilac Citrus de 4,5 kg com limões Tahiti" width="1448" height="1086" loading="lazy"><span>Ver embalagem ↗</span></a>
-            <div class="export-package-copy"><span class="export-eyebrow">Limão Tahiti · Exportação</span><h3>4,5 <span>kg</span></h3><p>Limão Tahiti em caixa de 4,5 kg para sua operação internacional.</p><a href="#contato" class="export-package-link">Consultar caixa de 4,5 kg <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="export-package">
-            <a class="export-package-image" href="assets/images/produtos/caixa-18kg.webp" target="_blank" rel="noopener" aria-label="Ampliar imagem da caixa de 18 kg (abre em nova aba)"><img src="assets/images/produtos/caixa-18kg.webp" alt="Caixa Vilac Citrus de 18 kg com limões Tahiti" width="1536" height="1024" loading="lazy"><span>Ver embalagem ↗</span></a>
-            <div class="export-package-copy"><span class="export-eyebrow">Limão Tahiti · Exportação</span><h3>18 <span>kg</span></h3><p>Limão Tahiti em caixa de 18 kg para sua operação internacional.</p><a href="#contato" class="export-package-link">Consultar caixa de 18 kg <span aria-hidden="true">↗</span></a></div>
-          </article>
-        </div>
-        <article class="export-industrial">
-          <a class="export-industrial-image" href="assets/images/produtos/caixa-600kg.webp" target="_blank" rel="noopener" aria-label="Ampliar imagem da embalagem de 600 kg (abre em nova aba)"><img src="assets/images/produtos/caixa-600kg.webp" alt="Embalagem Vilac Citrus de 600 kg para limão industrial, com vistas frontal, lateral e traseira" width="1536" height="1024" loading="lazy"><span>Ver embalagem e detalhes ↗</span></a>
-          <div class="export-presentation"><span class="export-eyebrow">Limão industrial</span><h3>600 <span>kg</span></h3><p>Uma apresentação dedicada ao fornecimento de limão para processamento industrial.</p><dl class="export-details"><div><dt>Embalagem</dt><dd>600 kg por unidade.</dd></div><div><dt>Destinação</dt><dd>Limão para uso industrial.</dd></div><div><dt>Cotação</dt><dd>Informe volume, destino e período de recebimento.</dd></div></dl><a class="button export-cta" href="#contato">Consultar limão industrial <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <div class="export-bottom"><span>4,5 kg · 18 kg · 600 kg</span><p>Para importadores, distribuidores e compradores industriais. Consulte disponibilidade e condições para o seu destino.</p></div>
-        <div class="export-planning" aria-labelledby="season-title"><span class="section-kicker">Planeje seu pedido</span><h3 id="season-title">Calendário de produção</h3><p>Disponibilidade do Limão Tahiti ao longo do ano.</p><svg class="lime-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><defs><radialGradient id="lime-skin" cx="30%" cy="22%" r="78%"><stop offset="0" stop-color="#c1d850"/><stop offset=".35" stop-color="#83ac2e"/><stop offset=".72" stop-color="#4f801e"/><stop offset="1" stop-color="#244a17"/></radialGradient><radialGradient id="lime-light" cx="32%" cy="24%"><stop stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><pattern id="lime-pores" width="8" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".6" fill="#f0ed96" opacity=".3"/><circle cx="6" cy="5" r=".55" fill="#183e15" opacity=".22"/></pattern><radialGradient id="lime-ground"><stop stop-color="#203414" stop-opacity=".25"/><stop offset="1" stop-color="#203414" stop-opacity="0"/></radialGradient><g id="lime-fruit"><ellipse cx="0" cy="0" rx="21" ry="24" fill="url(#lime-skin)"/><ellipse cx="0" cy="0" rx="21" ry="24" fill="url(#lime-pores)"/><ellipse cx="-6" cy="-9" rx="10" ry="12" fill="url(#lime-light)"/><ellipse cx="0" cy="-22" rx="3" ry="1.7" fill="#57772b"/></g></defs></svg><div class="season-months" aria-label="Disponibilidade relativa por mês"><div class="season-month"><strong>Jan</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(60 32) rotate(-18)"/><use href="#lime-fruit" transform="translate(95 30) rotate(18)"/><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(45 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(82 104) rotate(8)"/><use href="#lime-fruit" transform="translate(117 102) rotate(-15)"/></g></svg><span class="season-level">Alta</span></div><div class="season-month"><strong>Fev</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(60 32) rotate(-18)"/><use href="#lime-fruit" transform="translate(95 30) rotate(18)"/><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(45 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(82 104) rotate(8)"/><use href="#lime-fruit" transform="translate(117 102) rotate(-15)"/></g></svg><span class="season-level">Alta</span></div><div class="season-month"><strong>Mar</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(60 32) rotate(-18)"/><use href="#lime-fruit" transform="translate(95 30) rotate(18)"/><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(45 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(82 104) rotate(8)"/><use href="#lime-fruit" transform="translate(117 102) rotate(-15)"/></g></svg><span class="season-level">Alta</span></div><div class="season-month"><strong>Abr</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="season-level">Boa</span></div><div class="season-month"><strong>Mai</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="season-level">Boa</span></div><div class="season-month"><strong>Jun</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="season-level">Boa</span></div><div class="season-month"><strong>Jul</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(58 62) rotate(-18)"/><use href="#lime-fruit" transform="translate(99 62) rotate(12)"/><use href="#lime-fruit" transform="translate(35 84) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 83) rotate(6)"/><use href="#lime-fruit" transform="translate(120 84) rotate(15)"/><use href="#lime-fruit" transform="translate(58 106) rotate(-10)"/><use href="#lime-fruit" transform="translate(99 106) rotate(10)"/></g></svg><span class="season-level">Moderada</span></div><div class="season-month"><strong>Ago</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="season-level">Reduzida</span></div><div class="season-month"><strong>Set</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(57 91) rotate(-15)"/><use href="#lime-fruit" transform="translate(99 87) rotate(18)"/><use href="#lime-fruit" transform="translate(80 108) rotate(4)"/></g></svg><span class="season-level">Baixa</span></div><div class="season-month"><strong>Out</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(57 91) rotate(-15)"/><use href="#lime-fruit" transform="translate(99 87) rotate(18)"/><use href="#lime-fruit" transform="translate(80 108) rotate(4)"/></g></svg><span class="season-level">Baixa</span></div><div class="season-month"><strong>Nov</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(77 66) rotate(-12)"/><use href="#lime-fruit" transform="translate(51 90) rotate(-20)"/><use href="#lime-fruit" transform="translate(105 91) rotate(15)"/><use href="#lime-fruit" transform="translate(79 109) rotate(5)"/></g></svg><span class="season-level">Reduzida</span></div><div class="season-month"><strong>Dez</strong><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(60 32) rotate(-18)"/><use href="#lime-fruit" transform="translate(95 30) rotate(18)"/><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(45 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(82 104) rotate(8)"/><use href="#lime-fruit" transform="translate(117 102) rotate(-15)"/></g></svg><span class="season-level">Alta</span></div></div><p class="season-key">As pilhas ilustram a disponibilidade relativa, não volumes de produção. Consulte as condições para o período do seu pedido.</p></div>
-        <div class="export-specs" aria-labelledby="calibre-title"><div><span class="section-kicker">Informações para exportação</span><h3 id="calibre-title">Calibre dos limões</h3><p>Seis faixas de diâmetro para as caixas de 4,5 kg e 18 kg.</p></div><div class="spec-table-wrap" role="region" aria-label="Tabela de calibres e embalagens" tabindex="0"><table class="calibre-table"><caption>Embalagens comercializadas pela Vilac Citrus</caption><thead><tr><th scope="col"><span>Diâmetro</span> <small>(mm)</small></th><th scope="col">63–66</th><th scope="col">58–62</th><th scope="col">54–57</th><th scope="col">50–53</th><th scope="col">46–49</th><th scope="col">42–45</th></tr></thead><tbody><tr><th scope="row">Caixa 4,5 kg</th><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(5.60 8.54) scale(0.93)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(11.20 17.08) scale(0.86)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(16.00 24.40) scale(0.8)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(20.80 31.72) scale(0.74)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(25.60 39.04) scale(0.68)"><use href="#lime-fruit" transform="translate(58 67) rotate(-15)"/><use href="#lime-fruit" transform="translate(100 66) rotate(18)"/><use href="#lime-fruit" transform="translate(40 95) rotate(-20)"/><use href="#lime-fruit" transform="translate(79 103) rotate(5)"/><use href="#lime-fruit" transform="translate(119 94) rotate(15)"/></g></svg><span class="calibre-available">Disponível</span></td></tr><tr><th scope="row">Caixa 18 kg</th><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(0.00 0.00) scale(1)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(5.60 8.54) scale(0.93)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(11.20 17.08) scale(0.86)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(16.00 24.40) scale(0.8)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(20.80 31.72) scale(0.74)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="calibre-available">Disponível</span></td><td><svg class="lime-stack" viewBox="0 0 160 140" aria-hidden="true" focusable="false"><ellipse cx="80" cy="122" rx="76" ry="15" fill="url(#lime-ground)"/><g transform="translate(25.60 39.04) scale(0.68)"><use href="#lime-fruit" transform="translate(38 53) rotate(-24)"/><use href="#lime-fruit" transform="translate(76 52) rotate(8)"/><use href="#lime-fruit" transform="translate(113 52) rotate(24)"/><use href="#lime-fruit" transform="translate(29 79) rotate(-15)"/><use href="#lime-fruit" transform="translate(60 78) rotate(15)"/><use href="#lime-fruit" transform="translate(97 79) rotate(-12)"/><use href="#lime-fruit" transform="translate(132 79) rotate(20)"/><use href="#lime-fruit" transform="translate(60 103) rotate(-10)"/><use href="#lime-fruit" transform="translate(102 103) rotate(10)"/></g></svg><span class="calibre-available">Disponível</span></td></tr></tbody></table></div><p class="calibre-note">Ilustração de tamanho. A quantidade de frutos por caixa deve ser confirmada na cotação.</p><p class="calibre-industrial">Para a embalagem de 600 kg de limão industrial, consulte as especificações com nossa equipe.</p></div>
+  <section id="qualidade" data-fundo="escuro">
+    <div class="pouso volta" data-modo="some" data-claro="0" data-chao="#1c5a1e"></div>
+    <div class="trilha"><div class="preso duas miolo">
+      <div class="pouso" data-modo="aberto" data-claro="0" data-chao="#1c5a1e"></div>
+      <div>
+        <h2 data-t="qT">Certificado na colheita <em>e no packing.</em></h2>
+        <p data-t="qP">Boas práticas conferidas por auditoria, da colheita à embalagem.</p>
+        <dl class="ficha">
+          <div><dt data-t="q1">Campo e packing</dt><dd>GLOBALG.A.P.</dd></div>
+          <div><dt data-t="q2">Condições de trabalho</dt><dd>GRASP</dd></div>
+          <div><dt data-t="q3">Certificado</dt><dd data-t="q3v">enviado a pedido</dd></div>
+        </dl>
+        <p><a class="fio" id="cert" href="https://wa.me/5584991977416" target="_blank" rel="noopener" data-t="qL">Pedir o certificado</a></p>
       </div>
-    </section>
+    </div></div>
+    <div class="pouso sai" data-modo="some" data-claro="0" data-chao="#1c5a1e"></div>
+  </section>
 
-    <section class="section representations" id="representacoes">
-      <div class="section-inner reveal">
-        <span class="section-kicker"><span class="ping" aria-hidden="true"></span>Representações</span>
-        <h2 class="section-title">Atendimento comercial para diferentes canais.</h2>
-        <p class="section-lead">Estrutura para atender compradores que buscam regularidade, qualidade e confiança no fornecimento de Limão Tahiti.</p>
-        <div class="channels-grid">
-          <article class="channel-card"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg></div><h3>Mercados e supermercados</h3><p>Lotes com padrão visual para exposição, giro e reposição de gôndola.</p></article>
-          <article class="channel-card"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18"></path><path d="M5 10V7l7-4 7 4v3"></path><path d="M6 10v9"></path><path d="M12 10v9"></path><path d="M18 10v9"></path><path d="M4 19h16"></path></svg></div><h3>Distribuidores e atacado</h3><p>Abastecimento com volume, regularidade e negociação profissional.</p></article>
-          <article class="channel-card"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8"></path><path d="M10 3v8"></path><path d="M7 7h3"></path><path d="M8.5 11v10"></path><path d="M16 3v18"></path><path d="M14 3c2.4 1.6 3.4 4.6 2 7"></path></svg></div><h3>Food service</h3><p>Restaurantes, hotéis e cozinhas profissionais que precisam de rendimento.</p></article>
-          <article class="channel-card"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 20v-1.5A4.5 4.5 0 0 1 12.5 14h3A4.5 4.5 0 0 1 20 18.5V20"></path><circle cx="14" cy="8" r="4"></circle><path d="M3 12l2 2 4-5"></path></svg></div><h3>Compradores profissionais</h3><p>Atendimento objetivo para quem compra com critério e demanda previsibilidade.</p></article>
-        </div>
-        <div class="commercial-callout">
-          <p>Fale com nossa equipe comercial e encontre a melhor condição para o seu volume de compra.</p>
-          <a class="button button-primary" href="#contato">Abrir contato comercial <span aria-hidden="true">→</span></a>
-        </div>
+  <section id="exportacao" data-fundo="claro">
+    <div class="miolo duas">
+      <div>
+        <h2 data-t="xT">Preparando <em>a primeira exportação.</em></h2>
+        <p data-t="xP1">O certificado inclui União Europeia e Reino Unido entre os destinos.</p>
+        <p data-t="xP2">Importa limão? Fale com a gente sobre calibre, embalagem e calendário.</p>
+        <p class="par"><a class="botao escuro" href="mailto:j.arinos@vilaccitrus.com.br?subject=Tahiti%20limes%20from%20Brazil" data-t="xL">Escrever para a equipe</a></p>
       </div>
-    </section>
-
-    <section class="section contact" id="contato">
-      <div class="section-inner contact-layout reveal">
-        <div>
-          <span class="section-kicker"><span class="ping" aria-hidden="true"></span>Contato</span>
-          <h2 class="section-title">Solicite uma cotação.</h2>
-          <p class="section-lead">Entre em contato para consultar disponibilidade, preço, volume mínimo e condições de entrega para sua operação.</p>
-          <div class="actions contact-actions">
-            <a class="button button-primary" href="https://wa.me/5584991977416">Chamar no WhatsApp <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="mailto:j.arinos@vilaccitrus.com.br">Enviar e-mail <span aria-hidden="true">＋</span></a>
-          </div>
-        </div>
-
-        <aside class="contact-panel" aria-label="Informações comerciais">
-          <div class="contact-row"><span>WhatsApp</span><strong>+55 (84) 99197-7416</strong></div>
-          <div class="contact-row"><span>E-mail</span><strong>j.arinos@vilaccitrus.com.br</strong></div>
-          <div class="contact-row"><span>Região de atendimento</span><strong>América do Norte, América do Sul, Europa</strong></div>
-          <div class="contact-row"><span>Horário comercial</span><strong>Segunda a sexta · 8h às 18h</strong></div>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-copy">
-        <span>© 2026 Vilac Citrus · Grupo Vilac Foods<br />CNPJ: 06.133.837/0001-95</span>
-        <span>Produção de cítrus com qualidade, sustentabilidade e regularidade.</span>
-      </div>
-      <div class="progress-ring" id="progressRing" aria-label="Progresso do vídeo">
-        <span id="progressText">00%</span>
+      <div class="caixas">
+        <figure><img src="img/caixa-4kg.jpg" width="1100" height="825" loading="lazy" alt="Projeto da caixa de 4,5 kg" data-alt="aCx4"><figcaption data-t="xC4"><b>Caixa de 4,5 kg.</b> Projeto da embalagem principal para exportação.</figcaption></figure>
+        <figure><img src="img/caixa-18kg.jpg" width="900" height="675" loading="lazy" alt="Projeto da caixa de 18 kg" data-alt="aCx"><figcaption data-t="xC"><b>Caixa de 18 kg.</b> Projeto da embalagem maior.</figcaption></figure>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="js/main.js"></script>
+  <section id="cotacao" data-fundo="escuro">
+    <div class="pouso entra" data-modo="some" data-claro="0" data-chao="#1f6a2c"></div>
+    <div class="miolo duas">
+      <div>
+        <h2 data-t="oT">Peça sua <em>cotação.</em></h2>
+        <p data-t="oP">Preencha e mande. O WhatsApp abre com a mensagem pronta.</p>
+        <form id="form" novalidate>
+          <label class="todo"><span data-t="oE">Embalagem</span><select id="emb"></select></label>
+          <label><span data-t="oQ">Quantidade</span><input id="qtd" type="number" inputmode="numeric" min="1" max="99999" value="40"></label>
+          <label><span data-t="oC">Cidade ou país de entrega</span><input id="cid" type="text" maxlength="60" autocomplete="address-level2"></label>
+          <label class="todo"><span data-t="oN">Seu nome e empresa</span><input id="nome" type="text" maxlength="80" autocomplete="organization"></label>
+          <p class="todo total" aria-live="polite"><b id="kg"></b></p>
+          <p class="todo par"><a id="zap" class="botao" target="_blank" rel="noopener" href="https://wa.me/5584991977416" data-t="oZ">Mandar pelo WhatsApp</a><a id="mail" class="fio" href="mailto:j.arinos@vilaccitrus.com.br" data-t="oM">ou por e-mail</a></p>
+          <button class="sr" type="submit" tabindex="-1" aria-hidden="true"></button>
+        </form>
+      </div>
+      <div class="pouso" data-modo="inteiro" data-claro="0" data-chao="#1f6a2c"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <img src="kit/img/logo.png" width="112" height="80" alt="Vilac Citrus">
+    <address><b data-t="rT">Contato</b><a href="https://wa.me/5584991977416" target="_blank" rel="noopener">+55 84 99197-7416</a><a href="mailto:j.arinos@vilaccitrus.com.br">j.arinos@vilaccitrus.com.br</a><span data-t="rH">Segunda a sexta, 8h às 18h</span></address>
+    <address><b data-t="rE">Empresa</b><span>Vilac Citrus Ltda</span><span>CNPJ 06.133.837/0001-95</span><span data-t="rG">Grupo Vilac Foods</span></address>
+    <address><b data-t="rF">Fazenda</b><span>Lote Empresarial 24, 2ª etapa do DIBA</span><span data-t="rA">Afonso Bezerra, RN, Brasil</span></address>
+  </div>
+</footer>
+<script type="module" src="site.js"></script>
 </body>
 </html>
