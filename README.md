@@ -6,7 +6,9 @@ Publicado em: **https://www.vilaccitrus.com.br**
 
 Site estático em português, inglês, espanhol e alemão. O que entra no ramo `main` vai ao ar pelo GitHub Pages.
 
-- `index.html`, `site.js`, `site.css`: a página, os idiomas e o pedido de cotação
+- `index.html`, `en/`, `es/`, `de/`: a página em cada idioma
+- `site.js`, `site.css`: comportamento, visual e pedido de cotação
+- `robots.txt`, `sitemap.xml`: mapa para buscadores e assistentes de IA
 - `chuva/`: a abertura em 3D
 - `fazenda/`: a seção "Do pé à caixa"
 - `kit/`: three.js (licença MIT) e imagens comuns
